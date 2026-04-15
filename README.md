@@ -1,4 +1,6 @@
-# SDE_Switch
+# SDE Upskill
+
+
 
 
 # 🚀 Backend Latency Deep Dive Sprint (14 Days)
@@ -23,6 +25,35 @@ Become capable of:
 
 ---
 
+# 📚 Core Sources (Use Throughout)
+
+### 📖 Book
+
+* High Performance Browser Networking (Ilya Grigorik)
+
+  * Primer on Latency and Bandwidth
+  * Building Blocks of TCP
+  * Transport Layer Security (TLS)
+  * DNS Resolution
+
+### 🌐 Documentation
+
+* MDN Web Docs
+
+  * HTTP overview
+  * Request/Response
+  * Headers
+  * Status codes
+
+### ☕ Backend Docs
+
+* Spring Boot Official Docs
+
+  * Request handling
+  * Thread model
+
+---
+
 # 📅 Day-wise Plan
 
 ---
@@ -31,10 +62,19 @@ Become capable of:
 
 ### 📚 Study
 
+From High Performance Browser Networking:
+
 * Primer on Latency and Bandwidth
 * TCP basics
 * TLS basics
-* HTTP overview (methods, status codes)
+
+From MDN:
+
+* HTTP overview
+* HTTP methods
+* Status codes (basic)
+
+---
 
 ### 🛠 Build
 
@@ -42,6 +82,8 @@ Become capable of:
 GET /hello
 return "hello world";
 ```
+
+---
 
 ### ✅ Task
 
@@ -54,14 +96,18 @@ Typing URL → Response rendered
 
 ### 📚 Study
 
-* Network tab
+* Chrome DevTools Network tab
 * Waterfall timing
-* TTFB
+* TTFB (Time to First Byte)
+
+---
 
 ### 🛠 Practice
 
 * Open any website
 * Inspect request in Network tab
+
+---
 
 ### ✅ Task
 
@@ -74,9 +120,17 @@ Typing URL → Response rendered
 
 ### 📚 Study
 
+From Spring Boot Docs:
+
+* How request is handled
 * Thread per request model
-* Thread pool basics
-* Blocking vs non-blocking
+
+Also understand:
+
+* Thread pool
+* Blocking vs non-blocking (conceptual)
+
+---
 
 ### 🛠 Build
 
@@ -84,6 +138,8 @@ Typing URL → Response rendered
 Thread.sleep(2000);
 return "slow response";
 ```
+
+---
 
 ### ✅ Task
 
@@ -98,20 +154,27 @@ return "slow response";
 ### 📚 Study
 
 * Indexing basics
-* Query latency
+* Why queries become slow
+
+---
 
 ### 🛠 Build
 
 * Add DB (H2/MySQL)
-* Create /user/{id}
+* Create endpoint: /user/{id}
+
+---
 
 ### 🧪 Inject Delay
 
-* Slow query or sleep
+* Slow query OR artificial delay
+
+---
 
 ### ✅ Task
 
 * Identify DB bottleneck signals
+* Explain how DB causes latency
 
 ---
 
@@ -119,19 +182,28 @@ return "slow response";
 
 ### 📚 Study
 
-* API-to-API calls
+* API to API communication
+* Network dependency impact
+
+---
 
 ### 🛠 Build
 
 * Call external API inside your API
+  [https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)
+
+---
 
 ### 🧪 Inject Delay
 
-* Add artificial delay
+* Add artificial delay / timeout
+
+---
 
 ### ✅ Task
 
 * Identify external dependency latency
+* Explain how it affects response time
 
 ---
 
@@ -143,11 +215,13 @@ return "slow response";
 2. Fast locally, slow in production
 3. Intermittent slowness
 
+---
+
 ### ✅ Task
 
-For each:
+For each scenario:
 
-* Causes
+* Possible causes
 * Most likely cause
 * Debug plan
 
@@ -157,13 +231,17 @@ For each:
 
 ### 📚 Study
 
+From High Performance Browser Networking:
+
 * DNS resolution
-* TCP handshake
+* TCP handshake (3-way handshake)
+
+---
 
 ### ✅ Task
 
 * Why first request is slow?
-* Why keep-alive helps?
+* Why keep-alive improves performance?
 
 ---
 
@@ -171,11 +249,17 @@ For each:
 
 ### 📚 Study
 
-* Browser vs server caching
+* Browser caching
+* Server caching
+* Cache headers (from MDN)
+
+---
 
 ### 🛠 Practice
 
 * Inspect cache headers in DevTools
+
+---
 
 ### ✅ Task
 
@@ -183,17 +267,21 @@ For each:
 
 ---
 
-## 🗓 Day 13: Rate Limiting
+## 🗓 Day 13: Rate Limiting / Throttling
 
 ### 📚 Study
 
 * Why APIs throttle
+* Basic rate limiting concepts
+
+---
 
 ### ✅ Task
 
-Scenario: 429 error
+Scenario: API returns 429 error
 
 * Why?
+* What to check?
 * Debug approach
 
 ---
@@ -204,6 +292,8 @@ Scenario: 429 error
 
 API latency = 2 seconds
 
+---
+
 ### ✅ Answer:
 
 * Breakdown
@@ -213,7 +303,7 @@ API latency = 2 seconds
 
 ---
 
-# 🧠 Mental Model
+# 🧠 Mental Model (Always Apply)
 
 Client → Network → Server → Business Logic → Database → Response
 
@@ -221,8 +311,9 @@ Always ask:
 
 1. Where is the bottleneck?
 2. Why?
-3. Fix?
-4. Trade-offs?
+3. How to verify?
+4. Fix?
+5. Trade-offs?
 
 ---
 
@@ -233,3 +324,21 @@ Start with Day 1.
 No skipping.
 No shortcuts.
 Only thinking.
+
+---
+
+# 🔥 Deliverable Format (Daily)
+
+You must respond daily with:
+
+```
+1. What I studied:
+2. What I built:
+3. What I observed:
+4. My reasoning:
+```
+
+---
+
+This is not a plan.
+This is execution.
